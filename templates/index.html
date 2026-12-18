@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#123a74" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2250%22 font-size=%2252%22>🌦️</text></svg>" />
+    <title>WeatherWise - ML Forecast</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="forecast-card">
+        <header>
+          <div class="brand"><span class="brand-icon">W</span><span>WeatherWise</span></div>
+          <div class="status"><span></span> ML Model Active</div>
+        </header>
+
+        <div class="forecast-layout">
+          <section class="forecast-display">
+            <p class="eyebrow">WEATHER FORECAST</p>
+            <div class="weather-icon" id="weatherIcon">☀️</div>
+            <h1><span id="temperature">24</span><sup>°C</sup></h1>
+            <h2 id="condition">Sunny</h2>
+            <div class="metrics">
+              <div><span>Feels like</span><strong id="feelsLike">24°C</strong></div>
+              <div><span>Rain chance</span><strong id="rainChance">12%</strong></div>
+            </div>
+          </section>
+
+          <section class="controls">
+            <p class="eyebrow">PREDICTION INPUTS</p>
+            <form id="predictionForm">
+              <label>
+                <span>Month</span>
+                <select id="month" name="month">
+                  <option value="1">January</option><option value="2">February</option>
+                  <option value="3">March</option><option value="4" selected>April</option>
+                  <option value="5">May</option><option value="6">June</option>
+                  <option value="7">July</option><option value="8">August</option>
+                  <option value="9">September</option><option value="10">October</option>
+                  <option value="11">November</option><option value="12">December</option>
+                </select>
+              </label>
+              <label>
+                <span>Humidity <strong id="humidityValue">65%</strong></span>
+                <input id="humidity" name="humidity" type="range" min="0" max="100" value="65" />
+              </label>
+              <label>
+                <span>Pressure <strong id="pressureValue">1013 hPa</strong></span>
+                <input id="pressure" name="pressure" type="range" min="990" max="1035" value="1013" />
+              </label>
+              <label>
+                <span>Wind speed <strong id="windValue">12 km/h</strong></span>
+                <input id="wind" name="wind" type="range" min="0" max="40" value="12" />
+              </label>
+              <label>
+                <span>Cloud cover <strong id="cloudValue">20%</strong></span>
+                <input id="cloud" name="cloud" type="range" min="0" max="100" value="20" />
+              </label>
+              <p class="error" id="error" hidden></p>
+              <button type="submit" id="predictButton">Predict weather</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
